@@ -86,13 +86,13 @@
   $("pubs").innerHTML = S.publications
     .map((p, i) => {
       const c = `var(--t-${p.tags[0]})`;
-      const authors = p.authors.replace(S.me, `<b>${S.me}</b>`);
+      const authors = p.authors.replace(/\*/g, '<span class="eq" title="Equal contribution">*</span>');
       const links = p.links
         .map((l) => `<a href="${l.url}" class="${isTodo(l.url) ? "todo" : ""}" ${l.url.startsWith("http") ? 'target="_blank" rel="noopener"' : ""}>${l.label}</a>`)
         .join("");
       return `<article class="pub reveal ${p.highlight ? "highlight" : ""}" data-tags="${p.tags.join(" ")}" style="--c:${c}">
         <div class="pub-media">
-          <span class="venue-badge">${p.venue === "Under review" ? "Preprint" : p.venue + " " + String(p.year).slice(-2)}${p.award ? " · " + p.award : ""}</span>
+          <span class="venue-badge">${p.venue === "Under review" ? "Under review" : p.venue + " " + String(p.year).slice(-2)}${p.award ? " · " + p.award : ""}</span>
           ${p.media ? media(p.media, "main") : `<div class="ph">${ICONS[p.tags[0]] || ""}</div>`}
           ${media(p.mediaHover, "hover")}
         </div>
@@ -107,6 +107,8 @@
       </article>`;
     })
     .join("");
+
+  if (!S.publications.some((p) => p.authors.includes("*"))) $("eq-note").remove();
 
   $("pubs").addEventListener("click", (e) => {
     const i = e.target.dataset.bib;

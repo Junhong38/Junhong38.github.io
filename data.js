@@ -5,22 +5,24 @@
 
 window.SITE = {
   name: "Junhong Lee",
-  nameLocal: "이준홍",               // TODO: verify Korean name spelling
-  role: "Ph.D. Student, Computer Vision Lab, POSTECH",
+  nameLocal: "이준홍",
+  role: "M.S. Student, Computer Vision Lab, POSTECH",
   advisor: { name: "Minsu Cho", url: "https://cvlab.postech.ac.kr/~mcho/" },
-  photo: "assets/img/profile.jpg",   // currently your GitHub avatar; TODO: replace with a real photo if you like
+  photo: "assets/img/profile.jpg",   // TODO: currently the GitHub avatar; replace with your photo
   email: "triplepoint [at] postech.ac.kr",
   links: [
     { label: "Email",   url: "mailto:triplepoint@postech.ac.kr" },
     { label: "GitHub",  url: "https://github.com/Junhong38" },
-    { label: "Scholar", url: "#" },   // TODO: Google Scholar URL (hidden while "#")
+    { label: "Scholar", url: "https://scholar.google.com/citations?user=2Ed4ZEEAAAAJ&hl=en" },
     { label: "CV",      url: "#" },   // TODO: put cv.pdf in assets/ and set "assets/cv.pdf"
   ],
 
   // Short bio. HTML is allowed.
   bio: [
-    `I am a Ph.D. student in the <a href="https://cvlab.postech.ac.kr/">Computer Vision Lab</a> at POSTECH,
-     advised by Prof. <a href="https://cvlab.postech.ac.kr/~mcho/">Minsu Cho</a>.`,
+    `I am an M.S. student in the <a href="https://cvlab.postech.ac.kr/">Computer Vision Lab</a>,
+     Department of Computer Science and Engineering at POSTECH,
+     advised by Prof. <a href="https://cvlab.postech.ac.kr/~mcho/">Minsu Cho</a>.
+     I received my B.S. in Convergence IT Engineering from POSTECH.`,
     `My research is about <b>understanding and creating 3D objects</b>: how a shape is built
      (<i>generation</i>), how its parts fit together (<i>assembly</i>), what structure it hides
      (<i>symmetry</i>), and where it sits in the world (<i>6D pose</i>).
@@ -31,10 +33,11 @@ window.SITE = {
 
   // Newest first. date: "YYYY.MM"
   news: [
-    { date: "2026.12", text: `Code of <b>DCF-SAC</b> (model-free 6D pose estimation) is out on <a href="https://github.com/Junhong38/Model-Free-6D-Pose-Estimation-via-3D-Registration-with-Distance-Color-Fields">GitHub</a>.` },
-    { date: "2025.10", text: `Presented <b>CMNet</b> at ICCV 2025 in Honolulu as a <b>Highlight</b> paper.` },
+    { date: "2026.12", text: `Code of <b>Model-Free 6D Pose Estimation via 3D Registration with Distance-Color Fields</b> is out on <a href="https://github.com/Junhong38/Model-Free-6D-Pose-Estimation-via-3D-Registration-with-Distance-Color-Fields">GitHub</a>. arXiv version coming soon.` },
+    { date: "2025.10", text: `Presented <b>Combinative Matching for Geometric Shape Assembly</b> at ICCV 2025 in Honolulu as a <b>Highlight</b> paper.` },
     { date: "2025.06", text: `<b>Combinative Matching for Geometric Shape Assembly</b> accepted to ICCV 2025 (Highlight).` }, // TODO: verify month
-    { date: "2025.05", text: `Our study of training-free techniques for text-to-3D score distillation is on <a href="https://arxiv.org/abs/2505.19868">arXiv</a>.` },
+    { date: "2025.05", text: `<b>Harnessing the Power of Training-Free Techniques in Text-to-2D Generation for Text-to-3D Generation via Score Distillation Sampling</b> is on <a href="https://arxiv.org/abs/2505.19868">arXiv</a>.` },
+    { date: "2025.03", text: `Started my M.S. at the Computer Vision Lab, POSTECH.` },
   ],
 
   // Research themes, shown as cards. `tag` links cards to publications.
@@ -44,7 +47,7 @@ window.SITE = {
     { tag: "assembly", icon: "assembly", title: "3D Shape Assembly",
       text: "Putting fractured or decomposed parts back together by matching their mating surfaces, with equivariant features and robust registration." },
     { tag: "symmetry", icon: "symmetry", title: "Symmetry",
-      text: "Detecting reflection and rotation symmetry in 3D shapes, and handling the pose ambiguity symmetry creates.", note: "Ongoing" },
+      text: "Detecting reflection and rotation symmetry in 3D shapes, and handling the pose ambiguity symmetry creates.", note: "Under review" },
     { tag: "gen",      icon: "gen",      title: "Text-to-3D Generation",
       text: "Lifting 2D diffusion priors to 3D with score distillation, and making text-to-2D tricks such as CFG and FreeU work for 3D." },
   ],
@@ -52,8 +55,7 @@ window.SITE = {
   // Publications. Newest first.
   //   tags: theme tags above   |  highlight: true → tinted background
   //   media: image (or .mp4 for looping video); mediaHover: shown on hover (optional)
-  //   me: your name as written in the author list (gets bolded)
-  me: "Junhong Lee",
+  //   authors: mark equal contribution with * right after the name, e.g. "A*, B*, C"
   publications: [
     {
       title: "Model-Free 6D Pose Estimation via 3D Registration with Distance-Color Fields",
@@ -63,14 +65,14 @@ window.SITE = {
       media: "assets/img/pose_thumb.jpg", mediaHover: "assets/img/pose_pipeline.jpg",
       tldr: "Reconstruct a complete textured mesh from one reference RGB-D view, then register the query to it with distance-color fields used as lookup tables. State of the art on six benchmarks (76.9 mean BOP AR, 324 ms per query).",
       links: [
-        { label: "Project", url: "projects/dcf-sac/" },
+        { label: "Project", url: "projects/model-free-6d-pose/" },
         { label: "Code", url: "https://github.com/Junhong38/Model-Free-6D-Pose-Estimation-via-3D-Registration-with-Distance-Color-Fields" },
-        // { label: "arXiv", url: "" },   // TODO when public
+        // { label: "arXiv", url: "" },   // TODO: add when the arXiv version is up
       ],
     },
     {
       title: "Combinative Matching for Geometric Shape Assembly",
-      authors: "Nahyuk Lee, Juhong Min, Junhong Lee, Chunghyun Park, Minsu Cho",
+      authors: "Nahyuk Lee*, Juhong Min*, Junhong Lee, Chunghyun Park, Minsu Cho",
       venue: "ICCV", year: "2025", award: "Highlight",
       tags: ["assembly"], highlight: true,
       media: "assets/img/cmnet_thumb.jpg", mediaHover: "assets/img/cmnet_concept.jpg",
@@ -105,8 +107,8 @@ window.SITE = {
   ],
 
   education: [
-    { period: "20xx – present", title: "Ph.D. (integrated M.S./Ph.D.?) in Computer Science and Engineering", place: "POSTECH" }, // TODO
-    { period: "20xx – 20xx",    title: "B.S. in TODO", place: "TODO" },
+    { period: "2025 – present", title: "M.S. in Computer Science and Engineering", place: "POSTECH · Computer Vision Lab (Advisor: Prof. Minsu Cho)" },
+    { period: "2020 – 2025",    title: "B.S. in Convergence IT Engineering", place: "POSTECH" },
   ],
   experience: [
     // { period: "2025.06 – 2025.08", title: "Research Intern", place: "Company" },

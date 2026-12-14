@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DCF-SAC: Model-Free 6D Pose Estimation via 3D Registration with Distance-Color Fields</title>
+<title>Model-Free 6D Pose Estimation via 3D Registration with Distance-Color Fields</title>
 <meta name="claude:search" content="A research project page for a model-free 6D object pose estimation paper. It shows the teaser figure, abstract, method pipeline, a benchmark results table, qualitative comparisons and a BibTeX entry.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
 <style>
@@ -14,7 +14,7 @@ h1{font-family:"Source Serif 4",Georgia,serif;font-size:2.1rem;line-height:1.25;
 h1 small{display:block;font-size:1.1rem;color:var(--accent);letter-spacing:.04em;margin-bottom:.4rem}
 h2{font-family:"Source Serif 4",Georgia,serif;font-size:1.4rem;margin:2.6rem 0 .8rem}
 .authors,.aff{text-align:center;margin:.2rem 0}.aff{color:var(--muted);font-size:.92rem}
-.authors a{color:#1c1f23}.authors b{color:var(--accent)}
+.authors a{color:#1c1f23}
 .btns{display:flex;justify-content:center;gap:.6rem;margin:1.4rem 0 2rem;flex-wrap:wrap}
 .btns a{background:#1c1f23;color:#fff;padding:.45rem 1.1rem;border-radius:99px;text-decoration:none;font-weight:500;font-size:.92rem}
 .btns a.todo{background:#9aa1a9}
@@ -30,8 +30,8 @@ pre{background:#fff;border:1px solid var(--faint);border-radius:8px;padding:1rem
 </head>
 <body><main>
 <a class="back" href="../../">← Home</a>
-<h1><small>DCF-SAC</small>Model-Free 6D Pose Estimation via 3D Registration with Distance-Color Fields</h1>
-<p class="authors">Ahyun Seo<sup>1</sup> &nbsp; <b>Junhong Lee</b><sup>1</sup> &nbsp; Jongwoo Lim<sup>2</sup> &nbsp; Minsu Cho<sup>1</sup></p>
+<h1><small>Under review · arXiv coming soon</small>Model-Free 6D Pose Estimation via 3D Registration with Distance-Color Fields</h1>
+<p class="authors">Ahyun Seo<sup>1</sup> &nbsp; Junhong Lee<sup>1</sup> &nbsp; Jongwoo Lim<sup>2</sup> &nbsp; Minsu Cho<sup>1</sup></p>
 <p class="aff"><sup>1</sup>POSTECH &nbsp; <sup>2</sup>Seoul National University</p>
 <div class="btns">
   <!-- TODO: <a href="https://arxiv.org/abs/XXXX">Paper (arXiv)</a> when public -->
@@ -39,7 +39,7 @@ pre{background:#fff;border:1px solid var(--faint);border-radius:8px;padding:1rem
 </div>
 
 <figure><img src="../../assets/img/pose_thumb.jpg" alt="Reference view, our estimate and ground truth" style="max-width:520px">
-<figcaption>Given <b>one RGB-D reference view</b> of an unseen object, DCF-SAC estimates its 6D pose in a new query, even for hand-held, heavily occluded or low-overlap cases.</figcaption></figure>
+<figcaption>Given <b>one RGB-D reference view</b> of an unseen object, our method estimates its 6D pose in a new query, even for hand-held, heavily occluded or low-overlap cases.</figcaption></figure>
 
 <h2>Abstract</h2>
 <p>We address model-free 6D pose estimation, which recovers the relative pose of an arbitrary object from a pair of reference and query RGB-D images, without requiring a pre-built CAD model. Unlike existing approaches, we tackle this problem directly in 3D space by reconstructing a 3D mesh of the reference object and registering the query instance to it. With 3D rotation augmentation, our generator effectively reconstructs a complete 3D mesh directly in the reference frame, which removes the need to align the mesh to the reference view. Our Distance-Color Field Sample Consensus (DCF-SAC) efficiently performs 3D registration using distance-color fields of the reference mesh as fast lookup tables for sample-consensus scoring and pose refinement. It thereby verifies each pose hypothesis against the reconstructed mesh without costly rendering. Experiments on six benchmarks demonstrate that our method achieves state-of-the-art accuracy in model-free 6D pose estimation.</p>
@@ -50,7 +50,7 @@ pre{background:#fff;border:1px solid var(--faint);border-radius:8px;padding:1rem
 <li><b>Generative reconstruction</b> turns the reference view into a complete textured mesh.</li>
 <li><b>Correspondence extraction</b> matches geometric descriptors of the mesh and the query.</li>
 <li><b>Distance-color fields</b> store, on one 64³ lattice around the mesh, the distance to the surface, its direction and the surface color.</li>
-<li><b>DCF-SAC</b> draws hypotheses from congruent triples of correspondences, scores each by a truncated distance + color cost read from the fields, refines the promising ones by DCF-based ICP with early stopping, and returns the lowest-cost pose.</li>
+<li><b>Sample consensus with distance-color fields</b> draws hypotheses from congruent triples of correspondences, scores each by a truncated distance + color cost read from the fields, refines the promising ones by DCF-based ICP with early stopping, and returns the lowest-cost pose.</li>
 </ol>
 
 <h2>Results</h2>
@@ -60,7 +60,7 @@ pre{background:#fff;border:1px solid var(--faint);border-radius:8px;padding:1rem
 <figure><img src="../../assets/img/pose_qual.jpg" alt="Qualitative comparison"><figcaption>Qualitative comparison with Oryon, One2Any, Any6D and CoordAR.</figcaption></figure>
 
 <h2>BibTeX</h2>
-<pre>@article{seo2026dcfsac,
+<pre>@article{seo2026modelfree,
   title   = {Model-Free 6D Pose Estimation via 3D Registration with Distance-Color Fields},
   author  = {Seo, Ahyun and Lee, Junhong and Lim, Jongwoo and Cho, Minsu},
   journal = {arXiv preprint},
