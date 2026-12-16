@@ -45,12 +45,12 @@
   // ---------- themes + filters ----------
   const count = (tag) => S.publications.filter((p) => p.tags.includes(tag)).length;
   $("themes").innerHTML = S.themes
-    .map((t) => `<button class="theme reveal" data-tag="${t.tag}" style="--c:var(--t-${t.tag})">
+    .map((t) => `<button class="theme reveal${count(t.tag) ? "" : " static"}" data-tag="${t.tag}" style="--c:var(--t-${t.tag})">
         ${ICONS[t.icon] || ""}<b>${t.title}</b><p>${t.text}</p>
         <span class="count">${count(t.tag) ? `${count(t.tag)} paper${count(t.tag) === 1 ? "" : "s"} →` : (t.note || "")}</span></button>`)
     .join("");
 
-  $("filters").innerHTML = [["all", "All"], ...S.themes.map((t) => [t.tag, SHORT[t.tag] || t.title])]
+  $("filters").innerHTML = [["all", "All"], ...S.themes.filter((t) => count(t.tag)).map((t) => [t.tag, SHORT[t.tag] || t.title])]
     .map(([k, v]) => `<button data-f="${k}" class="${k === "all" ? "on" : ""}">${v}</button>`)
     .join("");
 
@@ -62,7 +62,7 @@
   $("filters").addEventListener("click", (e) => e.target.dataset.f && setFilter(e.target.dataset.f));
   $("themes").addEventListener("click", (e) => {
     const b = e.target.closest(".theme");
-    if (!b) return;
+    if (!b || b.classList.contains("static")) return;
     setFilter(b.dataset.tag);
     $("publications").scrollIntoView();
   });

@@ -33,7 +33,6 @@ window.SITE = {
 
   // Newest first. date: "YYYY.MM"
   news: [
-    { date: "2026.12", text: `Code of <b>Model-Free 6D Pose Estimation via 3D Registration with Distance-Color Fields</b> is out on <a href="https://github.com/Junhong38/Model-Free-6D-Pose-Estimation-via-3D-Registration-with-Distance-Color-Fields">GitHub</a>. arXiv version coming soon.` },
     { date: "2025.10", text: `Presented <b>Combinative Matching for Geometric Shape Assembly</b> at ICCV 2025 in Honolulu as a <b>Highlight</b> paper.` },
     { date: "2025.06", text: `<b>Combinative Matching for Geometric Shape Assembly</b> accepted to ICCV 2025 (Highlight).` }, // TODO: verify month
     { date: "2025.05", text: `<b>Harnessing the Power of Training-Free Techniques in Text-to-2D Generation for Text-to-3D Generation via Score Distillation Sampling</b> is on <a href="https://arxiv.org/abs/2505.19868">arXiv</a>.` },
@@ -43,11 +42,11 @@ window.SITE = {
   // Research themes, shown as cards. `tag` links cards to publications.
   themes: [
     { tag: "pose",     icon: "pose",     title: "Model-free 6D Pose Estimation",
-      text: "Recovering the pose of an object never seen in training, from a single RGB-D reference view, by reconstructing it in 3D and registering the query to it." },
+      text: "Estimating the 6D pose of objects never seen in training, without CAD models or per-object training." },
     { tag: "assembly", icon: "assembly", title: "3D Shape Assembly",
       text: "Putting fractured or decomposed parts back together by matching their mating surfaces, with equivariant features and robust registration." },
     { tag: "symmetry", icon: "symmetry", title: "Symmetry",
-      text: "Detecting reflection and rotation symmetry in 3D shapes, and handling the pose ambiguity symmetry creates.", note: "Under review" },
+      text: "Detecting reflection and rotation symmetry in 3D shapes, and handling the pose ambiguity symmetry creates." },
     { tag: "gen",      icon: "gen",      title: "Text-to-3D Generation",
       text: "Lifting 2D diffusion priors to 3D with score distillation, and making text-to-2D tricks such as CFG and FreeU work for 3D." },
   ],
@@ -57,19 +56,6 @@ window.SITE = {
   //   media: image (or .mp4 for looping video); mediaHover: shown on hover (optional)
   //   authors: mark equal contribution with * right after the name, e.g. "A*, B*, C"
   publications: [
-    {
-      title: "Model-Free 6D Pose Estimation via 3D Registration with Distance-Color Fields",
-      authors: "Ahyun Seo, Junhong Lee, Jongwoo Lim, Minsu Cho",
-      venue: "Under review", year: "2026",
-      tags: ["pose"], highlight: true,
-      media: "assets/img/pose_thumb.jpg", mediaHover: "assets/img/pose_pipeline.jpg",
-      tldr: "Reconstruct a complete textured mesh from one reference RGB-D view, then register the query to it with distance-color fields used as lookup tables. State of the art on six benchmarks (76.9 mean BOP AR, 324 ms per query).",
-      links: [
-        { label: "Project", url: "projects/model-free-6d-pose/" },
-        { label: "Code", url: "https://github.com/Junhong38/Model-Free-6D-Pose-Estimation-via-3D-Registration-with-Distance-Color-Fields" },
-        // { label: "arXiv", url: "" },   // TODO: add when the arXiv version is up
-      ],
-    },
     {
       title: "Combinative Matching for Geometric Shape Assembly",
       authors: "Nahyuk Lee*, Juhong Min*, Junhong Lee, Chunghyun Park, Minsu Cho",

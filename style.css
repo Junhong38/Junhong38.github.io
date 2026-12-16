@@ -78,6 +78,8 @@ section { padding: 3.2rem 0 1rem; }
 .themes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
 .theme { background: var(--surface); border: 1px solid var(--faint); border-radius: 14px; padding: 1.1rem 1.1rem 1.2rem; cursor: pointer;
   text-align: left; font: inherit; color: inherit; transition: transform .2s, border-color .2s, box-shadow .2s; border-top: 3px solid var(--c); }
+.theme.static { cursor: default; }
+.theme.static:hover { transform: none; box-shadow: none; border-color: var(--faint); border-top-color: var(--c); }
 .theme:hover, .theme.on { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--c); }
 .theme svg { width: 40px; height: 40px; stroke: var(--c); fill: none; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
 .theme b { display: block; font-family: var(--serif); font-size: 1.05rem; margin: .5rem 0 .35rem; line-height: 1.3; }

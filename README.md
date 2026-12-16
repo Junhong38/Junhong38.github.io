@@ -6,7 +6,6 @@ Static site (no build step). Edit **`data.js`** only, for bio, news, publication
 - `index.html`, `style.css`, `main.js`: layout, styling and rendering. Rarely touched.
 - `data.js`: all content. Search for `TODO`.
 - `assets/img/`: profile photo and paper thumbnails (jpg/png, or a short mp4 that plays on hover)
-- `projects/model-free-6d-pose/`: project page for the 6D pose paper
 
 ## Local preview
     cd ~/homepage && python3 -m http.server 8000   # → http://localhost:8000 (ssh -L 8000:localhost:8000)
