@@ -33,6 +33,7 @@ window.SITE = {
 
   // Newest first. date: "YYYY.MM"
   news: [
+    { date: "2026.12", text: `Project page and code of <b>Model-Free 6D Pose Estimation via 3D Registration with Distance-Color Fields</b> are out. arXiv version coming soon.` },
     { date: "2025.10", text: `Presented <b>Combinative Matching for Geometric Shape Assembly</b> at ICCV 2025 in Honolulu as a <b>Highlight</b> paper.` },
     { date: "2025.06", text: `<b>Combinative Matching for Geometric Shape Assembly</b> accepted to ICCV 2025 (Highlight).` }, // TODO: verify month
     { date: "2025.05", text: `<b>Harnessing the Power of Training-Free Techniques in Text-to-2D Generation for Text-to-3D Generation via Score Distillation Sampling</b> is on <a href="https://arxiv.org/abs/2505.19868">arXiv</a>.` },
@@ -42,7 +43,7 @@ window.SITE = {
   // Research themes, shown as cards. `tag` links cards to publications.
   themes: [
     { tag: "pose",     icon: "pose",     title: "Model-free 6D Pose Estimation",
-      text: "Estimating the 6D pose of objects never seen in training, without CAD models or per-object training." },
+      text: "Recovering the pose of an object never seen in training, from a single RGB-D reference view, by reconstructing it in 3D and registering the query to it." },
     { tag: "assembly", icon: "assembly", title: "3D Shape Assembly",
       text: "Putting fractured or decomposed parts back together by matching their mating surfaces, with equivariant features and robust registration." },
     { tag: "symmetry", icon: "symmetry", title: "Symmetry",
@@ -56,6 +57,25 @@ window.SITE = {
   //   media: image (or .mp4 for looping video); mediaHover: shown on hover (optional)
   //   authors: mark equal contribution with * right after the name, e.g. "A*, B*, C"
   publications: [
+    {
+      title: "Model-Free 6D Pose Estimation via 3D Registration with Distance-Color Fields",
+      authors: "Ahyun Seo*, Junhong Lee*, Jongwoo Lim, Minsu Cho",
+      venue: "Preprint", year: "2026",
+      tags: ["pose"], highlight: true,
+      media: "assets/img/pose_thumb.jpg", mediaHover: "assets/img/pose_pipeline.jpg",
+      tldr: "Reconstruct a complete 3D mesh from one reference RGB-D view, then register the query to it directly in 3D, with distance-color fields used as lookup tables to verify every pose hypothesis without rendering. Highest mean AR over six benchmarks.",
+      bibtex: `@article{seo2026modelfree,
+  title   = {Model-Free 6D Pose Estimation via 3D Registration with Distance-Color Fields},
+  author  = {Seo, Ahyun and Lee, Junhong and Lim, Jongwoo and Cho, Minsu},
+  journal = {arXiv preprint},
+  year    = {2026}
+}`,
+      links: [
+        { label: "Project", url: "https://junhong38.github.io/DCF-SAC-page/" },
+        { label: "Code", url: "https://github.com/Junhong38/Model-Free-6D-Pose-Estimation-via-3D-Registration-with-Distance-Color-Fields" },
+        // { label: "arXiv", url: "" },   // TODO: add when the arXiv version is up
+      ],
+    },
     {
       title: "Combinative Matching for Geometric Shape Assembly",
       authors: "Nahyuk Lee*, Juhong Min*, Junhong Lee, Chunghyun Park, Minsu Cho",
