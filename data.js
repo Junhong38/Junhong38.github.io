@@ -36,6 +36,7 @@ window.SITE = {
     { date: "2026.12", text: `Project page and code of <b>Model-Free 6D Pose Estimation via 3D Registration with Distance-Color Fields</b> are out. arXiv version coming soon.` },
     { date: "2025.10", text: `Presented <b>Combinative Matching for Geometric Shape Assembly</b> at ICCV 2025 in Honolulu as a <b>Highlight</b> paper.` },
     { date: "2025.06", text: `<b>Combinative Matching for Geometric Shape Assembly</b> accepted to ICCV 2025 (Highlight).` }, // TODO: verify month
+    { date: "2025.06", text: `Presented <b>Harnessing the Power of Training-Free Techniques in Text-to-2D Generation for Text-to-3D Generation via Score Distillation Sampling</b> at the <a href="https://ai-for-content-creation.github.io/2025/">AI for Content Creation (AI4CC) Workshop</a>, CVPR 2025 in Nashville.` },
     { date: "2025.05", text: `<b>Harnessing the Power of Training-Free Techniques in Text-to-2D Generation for Text-to-3D Generation via Score Distillation Sampling</b> is on <a href="https://arxiv.org/abs/2505.19868">arXiv</a>.` },
     { date: "2025.03", text: `Started my M.S. at the Computer Vision Lab, POSTECH.` },
   ],
@@ -95,19 +96,20 @@ window.SITE = {
     {
       title: "Harnessing the Power of Training-Free Techniques in Text-to-2D Generation for Text-to-3D Generation via Score Distillation Sampling",
       authors: "Junhong Lee, Seungwook Kim, Minsu Cho",
-      venue: "arXiv", year: "2025",
+      venue: "CVPR Workshop on AI for Content Creation (AI4CC)", badge: "CVPRW 25", year: "2025",
       tags: ["gen"],
       media: "assets/img/t23d_thumb.jpg", mediaHover: "assets/img/t23d_fig2.jpg",
       tldr: "CFG scale trades object size against surface smoothness; FreeU trades texture detail against geometric errors. Scaling them dynamically over timesteps gets the best of both in SDS-based text-to-3D.",
-      bibtex: `@article{lee2025harnessing,
-  title   = {Harnessing the Power of Training-Free Techniques in Text-to-2D Generation for Text-to-3D Generation via Score Distillation Sampling},
-  author  = {Lee, Junhong and Kim, Seungwook and Cho, Minsu},
-  journal = {arXiv preprint arXiv:2505.19868},
-  year    = {2025}
+      bibtex: `@inproceedings{lee2025harnessing,
+  title     = {Harnessing the Power of Training-Free Techniques in Text-to-2D Generation for Text-to-3D Generation via Score Distillation Sampling},
+  author    = {Lee, Junhong and Kim, Seungwook and Cho, Minsu},
+  booktitle = {CVPR Workshop on AI for Content Creation (AI4CC)},
+  year      = {2025}
 }`,
       links: [
         { label: "arXiv", url: "https://arxiv.org/abs/2505.19868" },
         { label: "PDF", url: "https://arxiv.org/pdf/2505.19868" },
+        { label: "Workshop", url: "https://ai-for-content-creation.github.io/2025/" },
       ],
     },
   ],

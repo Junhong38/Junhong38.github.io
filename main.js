@@ -92,7 +92,7 @@
         .join("");
       return `<article class="pub reveal ${p.highlight ? "highlight" : ""}" data-tags="${p.tags.join(" ")}" style="--c:${c}">
         <div class="pub-media">
-          <span class="venue-badge">${p.venue === "Preprint" ? "Preprint" : p.venue + " " + String(p.year).slice(-2)}${p.award ? " · " + p.award : ""}</span>
+          <span class="venue-badge">${p.badge || (p.venue === "Preprint" ? "Preprint" : p.venue + " " + String(p.year).slice(-2))}${p.award ? " · " + p.award : ""}</span>
           ${p.media ? media(p.media, "main") : `<div class="ph">${ICONS[p.tags[0]] || ""}</div>`}
           ${media(p.mediaHover, "hover")}
         </div>
