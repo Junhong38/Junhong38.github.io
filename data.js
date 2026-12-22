@@ -96,14 +96,14 @@ window.SITE = {
     {
       title: "Harnessing the Power of Training-Free Techniques in Text-to-2D Generation for Text-to-3D Generation via Score Distillation Sampling",
       authors: "Junhong Lee, Seungwook Kim, Minsu Cho",
-      venue: "CVPR Workshop on AI for Content Creation (AI4CC)", badge: "CVPRW 25", year: "2025",
+      venue: "AI for Content Creation (AI4CC) Workshop at CVPR 2025, Nashville", badge: "CVPRW 25", year: "2025",
       tags: ["gen"],
       media: "assets/img/t23d_thumb.jpg", mediaHover: "assets/img/t23d_fig2.jpg",
       tldr: "CFG scale trades object size against surface smoothness; FreeU trades texture detail against geometric errors. Scaling them dynamically over timesteps gets the best of both in SDS-based text-to-3D.",
       bibtex: `@inproceedings{lee2025harnessing,
   title     = {Harnessing the Power of Training-Free Techniques in Text-to-2D Generation for Text-to-3D Generation via Score Distillation Sampling},
   author    = {Lee, Junhong and Kim, Seungwook and Cho, Minsu},
-  booktitle = {CVPR Workshop on AI for Content Creation (AI4CC)},
+  booktitle = {AI for Content Creation (AI4CC) Workshop at CVPR},
   year      = {2025}
 }`,
       links: [
